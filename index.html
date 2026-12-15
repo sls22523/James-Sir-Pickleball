@@ -434,8 +434,7 @@
       </div>
     </div>
   </section>
-
-  <!-- ========================================== -->
+<!-- ========================================== -->
   <!-- 4. INTERACTIVE TRUE/FALSE DIAGNOSTIC TOOL  -->
   <!-- ========================================== -->
   <section id="assessment" class="py-20 bg-court-dark relative">
@@ -443,12 +442,12 @@
       
       <div class="text-center space-y-3 mb-12">
         <span class="px-3 py-1 rounded-full bg-accent-cyan/10 text-accent-cyan border border-accent-cyan/30 text-xs font-extrabold uppercase">
-          4-Step Yes / No Diagnostic
+          Yes / No Diagnostic
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-white">
           🏓 匹克球實戰與體能 <span class="text-neon-green">4題是非診斷</span>
         </h2>
-        <p class="text-slate-400 text-sm">回答 4 條「是 / 否」問題，快速診斷你嘅失分盲點同關節發力風險，獲取 James Sir 專屬建議。</p>
+        <p class="text-slate-400 text-sm">每題只需選擇「是」或「否」，完成 4 題後即刻睇到診斷同課程建議。</p>
       </div>
 
       <!-- Assessment Card Box -->
@@ -457,17 +456,25 @@
         <!-- Progress Bar -->
         <div class="mb-8">
           <div class="flex justify-between text-xs font-bold text-slate-400 mb-2">
-            <span id="quizStepText">進度：第 1 / 4 題</span>
-            <span id="quizPercentText" class="text-neon-green">25%</span>
+            <span id="quizStepText">已作答：0 / 4 題</span>
+            <span id="quizPercentText" class="text-neon-green">0%</span>
           </div>
           <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-            <div id="quizProgressBar" class="h-full bg-gradient-to-r from-neon-green to-accent-cyan transition-all duration-300 w-1/4"></div>
+            <div id="quizProgressBar" class="h-full bg-gradient-to-r from-neon-green to-accent-cyan transition-all duration-300 w-0"></div>
           </div>
         </div>
 
-        <!-- Dynamic Questions Container -->
-        <div id="quizContainer" class="space-y-6">
+        <!-- All 4 Yes/No Questions Container -->
+        <div id="quizContainer" class="space-y-5">
           <!-- Injected by JS -->
+        </div>
+
+        <!-- Submit Button Row -->
+        <div id="submitQuizRow" class="mt-8 flex justify-center">
+          <button id="submitQuizBtn" type="button" disabled
+            class="px-8 py-3.5 rounded-full bg-neon-green text-slate-950 font-black text-sm shadow-neon transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:bg-neon-hover">
+            查看診斷結果
+          </button>
         </div>
 
         <!-- Quiz Dynamic Result Box (Hidden by default) -->
@@ -479,7 +486,7 @@
           <div>
             <span class="text-xs font-bold uppercase tracking-widest text-slate-400">診斷焦點與建議課程</span>
             <h3 id="resultDuprScore" class="text-2xl sm:text-4xl font-black text-neon-green mt-2">技術與體能精準修正班</h3>
-            <p id="resultLevelTitle" class="text-base sm:text-lg font-bold text-white mt-2">中度風險 · 建議優先修正發力與步法細節</p>
+            <p id="resultLevelTitle" class="text-base sm:text-lg font-bold text-white mt-2"></p>
           </div>
 
           <div class="bg-slate-900/90 rounded-2xl p-5 border border-slate-800 text-left space-y-3">
@@ -493,7 +500,7 @@
           <!-- Quiz Dynamic Result Buttons -->
           <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
             <button id="resetQuizBtn" type="button" class="px-5 py-3 rounded-full border border-slate-700 text-slate-300 font-bold text-sm hover:bg-slate-800 transition-all">
-              <i class="fa-solid fa-rotate-left mr-1.5"></i>重新診斷
+              <i class="fa-solid fa-rotate-left mr-1.5"></i>重新作答
             </button>
   
             <a id="quizTallyLink" 
@@ -519,105 +526,108 @@
   </section>
 
   <script>
-    const TALLY_BASE_URL = "https://tally.so/r/YOUR_TALLY_FORM_ID"; // 可替換為你的實際 Tally 表單連結
-    const WHATSAPP_NUMBER = "852XXXXXXXX"; // 可替換為你的實際 WhatsApp 號碼
+    const TALLY_BASE_URL = "https://tally.so/r/YOUR_TALLY_FORM_ID";
+    const WHATSAPP_NUMBER = "852XXXXXXXX";
 
     const diagnosticQuestions = [
       {
         tag: "網前節奏與抗壓",
-        question: "跟熟人猜波打到很多板，但一遇上球速快或網前軟球（Dink）對手，是否經常 3 拍內失分？",
-        hint: "留意面對突變節奏或貼網球時，拍面角度同還擊高度係咪容易失控。"
+        question: "跟熟人猜波打到很多板，但一遇上球速快或網前軟球（Dink）對手，是否經常 3 拍內失分？"
       },
       {
         tag: "前臂與手腕負荷",
-        question: "打完 2 小時後，前臂外側（網球肘位置）或手腕關節是否經常緊繃或隱隱作痛？",
-        hint: "長時間靠手腕或前臂硬發力，容易增加肌腱與關節勞損風險。"
+        question: "打完 2 小時後，前臂外側（網球肘位置）或手腕關節是否經常緊繃或隱隱作痛？"
       },
       {
         tag: "低空球姿勢與下背",
-        question: "面對貼網低空球時，是否習慣「雙腿伸直、直接彎腰」撈球，導致打完波下背僵硬？",
-        hint: "低球處理若缺少屈髖降重心，下背會承受較大剪力與疲勞。"
+        question: "面對貼網低空球時，是否習慣「雙腿伸直、直接彎腰」撈球，導致打完波下背僵硬？"
       },
       {
         tag: "橫移急停與下肢穩定",
-        question: "左右橫移急停時，是否覺得重心不穩、腳步容易交叉或膝蓋受壓？",
-        hint: "橫向移動時若未能先煞停再啟動，容易令膝關節承受額外扭力。"
+        question: "左右橫移急停時，是否覺得重心不穩、腳步容易交叉或膝蓋受壓？"
       }
     ];
 
-    let currentStep = 0;
-    let answers = [];
+    // null = 未作答, true = 是, false = 否
+    let answers = Array(diagnosticQuestions.length).fill(null);
 
     const quizContainer = document.getElementById("quizContainer");
+    const submitQuizRow = document.getElementById("submitQuizRow");
+    const submitQuizBtn = document.getElementById("submitQuizBtn");
     const quizResultBox = document.getElementById("quizResultBox");
     const quizStepText = document.getElementById("quizStepText");
     const quizPercentText = document.getElementById("quizPercentText");
     const quizProgressBar = document.getElementById("quizProgressBar");
     const resetQuizBtn = document.getElementById("resetQuizBtn");
 
-    function renderQuestion() {
-      const item = diagnosticQuestions[currentStep];
-      const stepNum = currentStep + 1;
-      const percent = stepNum * 25;
+    function renderAllQuestions() {
+      quizContainer.innerHTML = diagnosticQuestions.map((item, idx) => {
+        const selected = answers[idx];
+        const yesActive = selected === true;
+        const noActive = selected === false;
 
-      quizStepText.textContent = `進度：第 ${stepNum} / 4 題`;
-      quizPercentText.textContent = `${percent}%`;
-      quizProgressBar.style.width = `${percent}%`;
-
-      quizContainer.innerHTML = `
-        <div class="space-y-4">
-          <span class="inline-block px-3 py-1 rounded-full bg-slate-800 text-accent-cyan text-xs font-bold">
-            ${item.tag}
-          </span>
-          <h3 class="text-xl sm:text-2xl font-black text-white leading-snug">
-            ${stepNum}. ${item.question}
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-400">${item.hint}</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <button type="button" onclick="selectAnswer(true)"
-            class="group p-5 rounded-2xl bg-slate-900/90 hover:bg-neon-green/15 border border-slate-700 hover:border-neon-green text-left transition-all flex items-center justify-between">
-            <div>
-              <div class="text-lg font-black text-white group-hover:text-neon-green">是（Yes）</div>
-              <div class="text-xs text-slate-400 mt-0.5">經常出現或幾明顯有呢個情況</div>
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-slate-800 text-accent-cyan text-[11px] font-bold">
+                ${item.tag}
+              </span>
             </div>
-            <i class="fa-solid fa-check-circle text-xl text-slate-500 group-hover:text-neon-green"></i>
-          </button>
+            <p class="text-sm sm:text-base font-bold text-white leading-relaxed">
+              ${idx + 1}. ${item.question}
+            </p>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <button type="button" onclick="setQuestionAnswer(${idx}, true)"
+                class="py-2.5 px-4 rounded-xl font-black text-sm border transition-all flex items-center justify-center gap-2 ${
+                  yesActive
+                    ? "bg-neon-green text-slate-950 border-neon-green shadow-neon"
+                    : "bg-slate-950/70 text-slate-300 border-slate-700 hover:border-neon-green hover:text-neon-green"
+                }">
+                <i class="fa-solid fa-check"></i>
+                <span>是</span>
+              </button>
 
-          <button type="button" onclick="selectAnswer(false)"
-            class="group p-5 rounded-2xl bg-slate-900/90 hover:bg-accent-cyan/15 border border-slate-700 hover:border-accent-cyan text-left transition-all flex items-center justify-between">
-            <div>
-              <div class="text-lg font-black text-white group-hover:text-accent-cyan">否（No）</div>
-              <div class="text-xs text-slate-400 mt-0.5">甚少發生或暫時未有呢個問題</div>
+              <button type="button" onclick="setQuestionAnswer(${idx}, false)"
+                class="py-2.5 px-4 rounded-xl font-black text-sm border transition-all flex items-center justify-center gap-2 ${
+                  noActive
+                    ? "bg-accent-cyan text-slate-950 border-accent-cyan"
+                    : "bg-slate-950/70 text-slate-300 border-slate-700 hover:border-accent-cyan hover:text-accent-cyan"
+                }">
+                <i class="fa-solid fa-xmark"></i>
+                <span>否</span>
+              </button>
             </div>
-            <i class="fa-solid fa-circle-xmark text-xl text-slate-500 group-hover:text-accent-cyan"></i>
-          </button>
-        </div>
-      `;
+          </div>
+        `;
+      }).join("");
+
+      updateProgressUI();
     }
 
-    function selectAnswer(isYes) {
-      answers[currentStep] = isYes;
-      if (currentStep < diagnosticQuestions.length - 1) {
-        currentStep++;
-        renderQuestion();
-      } else {
-        showDiagnosticResult();
-      }
+    function setQuestionAnswer(index, value) {
+      answers[index] = value;
+      renderAllQuestions();
+    }
+
+    function updateProgressUI() {
+      const answeredCount = answers.filter(v => v !== null).length;
+      const total = diagnosticQuestions.length;
+      const percent = Math.round((answeredCount / total) * 100);
+
+      quizStepText.textContent = `已作答：${answeredCount} / ${total} 題`;
+      quizPercentText.textContent = `${percent}%`;
+      quizProgressBar.style.width = `${percent}%`;
+      submitQuizBtn.disabled = answeredCount < total;
     }
 
     function showDiagnosticResult() {
       quizContainer.classList.add("hidden");
+      submitQuizRow.classList.add("hidden");
       quizResultBox.classList.remove("hidden");
 
-      quizStepText.textContent = "進度：已完成 4 / 4 題診斷";
-      quizPercentText.textContent = "100%";
-      quizProgressBar.style.width = "100%";
-
-      const yesCount = answers.filter(Boolean).length;
+      const yesCount = answers.filter(v => v === true).length;
       const flaggedItems = diagnosticQuestions
-        .map((q, idx) => (answers[idx] ? q.tag : null))
+        .map((q, idx) => (answers[idx] === true ? q.tag : null))
         .filter(Boolean);
 
       let recommendedCourse = "技術與體能精準修正班";
@@ -645,10 +655,10 @@
       const tagsContainer = document.getElementById("resultMatchedTags");
       if (flaggedItems.length > 0) {
         tagsContainer.innerHTML = flaggedItems
-          .map(tag => `<span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold">關注：${tag}</span>`)
+          .map(tag => `<span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold">符合：${tag}</span>`)
           .join("");
       } else {
-        tagsContainer.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-neon-green/15 text-neon-green border border-neon-green/30 text-xs font-bold">4 項皆「否」— 可進階挑戰更高強度</span>`;
+        tagsContainer.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-neon-green/15 text-neon-green border border-neon-green/30 text-xs font-bold">4 題皆「否」— 可進階挑戰更高強度</span>`;
       }
 
       const summaryText = `4題是非診斷(${yesCount}/4是)：${flaggedItems.length ? flaggedItems.join("、") : "全否"}｜建議課程：${recommendedCourse}`;
@@ -659,15 +669,17 @@
       document.getElementById("quizBookingLink").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
     }
 
+    submitQuizBtn.addEventListener("click", showDiagnosticResult);
+
     resetQuizBtn.addEventListener("click", () => {
-      currentStep = 0;
-      answers = [];
+      answers = Array(diagnosticQuestions.length).fill(null);
       quizResultBox.classList.add("hidden");
       quizContainer.classList.remove("hidden");
-      renderQuestion();
+      submitQuizRow.classList.remove("hidden");
+      renderAllQuestions();
     });
 
-    renderQuestion();
+    renderAllQuestions();
   </script>
 
   <!-- ========================================== -->

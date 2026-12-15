@@ -235,7 +235,7 @@
             </div>
             <div class="flex items-center gap-2.5 bg-card-bg/60 p-2.5 rounded-lg border border-slate-800">
               <i class="fa-solid fa-circle-check text-neon-green"></i>
-              <span>DUPR 評級升階實戰隊戰引導</span>
+              <span>DUPR 評級升階實戰對戰引導</span>
             </div>
           </div>
 
@@ -256,21 +256,25 @@
           </div>
 
           <!-- Trust Badges Counter -->
+          <!--
           <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
             <div>
-              <p class="text-2xl sm:text-3xl font-black text-neon-green">500+</p>
+              <p class="text-2xl sm:text-3xl font-black text-neon-green">100+</p>
               <p class="text-xs text-slate-400 font-medium">累積授課時數</p>
             </div>
+            
             <div>
               <p class="text-2xl sm:text-3xl font-black text-amber-400">98%</p>
               <p class="text-xs text-slate-400 font-medium">學員關節舒緩率</p>
             </div>
+            
             <div>
               <p class="text-2xl sm:text-3xl font-black text-accent-cyan">+0.6</p>
               <p class="text-xs text-slate-400 font-medium">平均 DUPR 提升</p>
             </div>
+            
           </div>
-
+          -->
         </div>
 
         <!-- Hero Card Graphic Showcase -->
@@ -369,9 +373,9 @@
             <i class="fa-solid fa-bone"></i>
           </div>
           <span class="text-xs font-extrabold text-neon-green uppercase tracking-wider">PILLAR 01</span>
-          <h3 class="text-xl font-extrabold text-white mt-1 mb-3">生物力學 ✕ 生態防傷</h3>
+          <h3 class="text-xl font-extrabold text-white mt-1 mb-3">生物力學 ✕ 運動防傷</h3>
           <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
-            針對香港打球者常見的「網球肘、腰椎跟腱拉傷與膝關節痛」，解析人體動力鏈 (Kinetic Chain)，用髖關節旋轉發力替代手臂死咬。
+            針對香港打球者常見的「網球肘、腰椎勞損及膝關節痛」，解析人體動力鏈 (Kinetic Chain)，用髖關節旋轉發力替代手臂死chok。
           </p>
           <ul class="text-xs text-slate-300 space-y-1.5 pt-2 border-t border-slate-800">
             <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-neon-green"></i> 告別手臂發麻與膝頭痛</li>
@@ -432,19 +436,19 @@
   </section>
 
   <!-- ========================================== -->
-  <!-- 4. INTERACTIVE DUPR SELF-ASSESSMENT TOOL -->
+  <!-- 4. INTERACTIVE TRUE/FALSE DIAGNOSTIC TOOL  -->
   <!-- ========================================== -->
   <section id="assessment" class="py-20 bg-court-dark relative">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center space-y-3 mb-12">
         <span class="px-3 py-1 rounded-full bg-accent-cyan/10 text-accent-cyan border border-accent-cyan/30 text-xs font-extrabold uppercase">
-          Interactive Tool
+          4-Step Yes / No Diagnostic
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-white">
-          🏓 DUPR 匹克球等級 <span class="text-neon-green">4步快速自測</span>
+          🏓 匹克球實戰與體能 <span class="text-neon-green">4題是非診斷</span>
         </h2>
-        <p class="text-slate-400 text-sm">唔知自己目前處於邊個級別？回答 4 個簡單問題，即刻獲取 James Sir 嘅專屬教練建議同課程。</p>
+        <p class="text-slate-400 text-sm">回答 4 條「是 / 否」問題，快速診斷你嘅失分盲點同關節發力風險，獲取 James Sir 專屬建議。</p>
       </div>
 
       <!-- Assessment Card Box -->
@@ -463,47 +467,43 @@
 
         <!-- Dynamic Questions Container -->
         <div id="quizContainer" class="space-y-6">
-          <!-- Step 1 Container injected by JS -->
+          <!-- Injected by JS -->
         </div>
 
         <!-- Quiz Dynamic Result Box (Hidden by default) -->
         <div id="quizResultBox" class="hidden space-y-6 text-center py-4">
           <div class="w-20 h-20 mx-auto rounded-full bg-neon-green/20 border-2 border-neon-green flex items-center justify-center text-neon-green text-3xl shadow-neon">
-            <i class="fa-solid fa-award"></i>
+            <i class="fa-solid fa-stethoscope"></i>
           </div>
 
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-slate-400">評估結果評級 (Estimated DUPR)</span>
-            <h3 id="resultDuprScore" class="text-4xl sm:text-5xl font-black text-neon-green mt-1">DUPR 2.5 - 3.0</h3>
-            <p id="resultLevelTitle" class="text-lg font-bold text-white mt-1">進階基礎 · 著重穩定控球與第三板練習</p>
+            <span class="text-xs font-bold uppercase tracking-widest text-slate-400">診斷焦點與建議課程</span>
+            <h3 id="resultDuprScore" class="text-2xl sm:text-4xl font-black text-neon-green mt-2">技術與體能精準修正班</h3>
+            <p id="resultLevelTitle" class="text-base sm:text-lg font-bold text-white mt-2">中度風險 · 建議優先修正發力與步法細節</p>
           </div>
 
           <div class="bg-slate-900/90 rounded-2xl p-5 border border-slate-800 text-left space-y-3">
             <h4 class="text-sm font-bold text-neon-green flex items-center gap-2">
               <i class="fa-solid fa-lightbulb"></i> James Sir 診斷與訓練建議：
             </h4>
-            <p id="resultDiagnosisText" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              您已有基礎來回球能力，但在廚房線 Dink 及第三板 Drop 的穩定度上仍有提升空間。建議重點修正動力鏈發力，減少出界失誤。
-            </p>
+            <p id="resultDiagnosisText" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            <div id="resultMatchedTags" class="flex flex-wrap gap-2 pt-1"></div>
           </div>
 
           <!-- Quiz Dynamic Result Buttons -->
           <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-            <!-- Reset Button -->
             <button id="resetQuizBtn" type="button" class="px-5 py-3 rounded-full border border-slate-700 text-slate-300 font-bold text-sm hover:bg-slate-800 transition-all">
-              <i class="fa-solid fa-rotate-left mr-1.5"></i>重新測試
+              <i class="fa-solid fa-rotate-left mr-1.5"></i>重新診斷
             </button>
   
-            <!-- NEW: Save Quiz Result & Pre-fill Tally Form -->
             <a id="quizTallyLink" 
                href="#" 
                target="_blank"
                class="px-6 py-3 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-black text-sm shadow-md flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5">
               <i class="fa-solid fa-file-pen text-slate-700"></i>
-              <span>帶此測試結果填表報名 (Tally)</span>
+              <span>帶此診斷結果填表報名 (Tally)</span>
             </a>
 
-            <!-- Existing WhatsApp Link -->
             <a id="quizBookingLink" 
                href="#" 
                target="_blank"
@@ -517,6 +517,158 @@
       </div>
     </div>
   </section>
+
+  <script>
+    const TALLY_BASE_URL = "https://tally.so/r/YOUR_TALLY_FORM_ID"; // 可替換為你的實際 Tally 表單連結
+    const WHATSAPP_NUMBER = "852XXXXXXXX"; // 可替換為你的實際 WhatsApp 號碼
+
+    const diagnosticQuestions = [
+      {
+        tag: "網前節奏與抗壓",
+        question: "跟熟人猜波打到很多板，但一遇上球速快或網前軟球（Dink）對手，是否經常 3 拍內失分？",
+        hint: "留意面對突變節奏或貼網球時，拍面角度同還擊高度係咪容易失控。"
+      },
+      {
+        tag: "前臂與手腕負荷",
+        question: "打完 2 小時後，前臂外側（網球肘位置）或手腕關節是否經常緊繃或隱隱作痛？",
+        hint: "長時間靠手腕或前臂硬發力，容易增加肌腱與關節勞損風險。"
+      },
+      {
+        tag: "低空球姿勢與下背",
+        question: "面對貼網低空球時，是否習慣「雙腿伸直、直接彎腰」撈球，導致打完波下背僵硬？",
+        hint: "低球處理若缺少屈髖降重心，下背會承受較大剪力與疲勞。"
+      },
+      {
+        tag: "橫移急停與下肢穩定",
+        question: "左右橫移急停時，是否覺得重心不穩、腳步容易交叉或膝蓋受壓？",
+        hint: "橫向移動時若未能先煞停再啟動，容易令膝關節承受額外扭力。"
+      }
+    ];
+
+    let currentStep = 0;
+    let answers = [];
+
+    const quizContainer = document.getElementById("quizContainer");
+    const quizResultBox = document.getElementById("quizResultBox");
+    const quizStepText = document.getElementById("quizStepText");
+    const quizPercentText = document.getElementById("quizPercentText");
+    const quizProgressBar = document.getElementById("quizProgressBar");
+    const resetQuizBtn = document.getElementById("resetQuizBtn");
+
+    function renderQuestion() {
+      const item = diagnosticQuestions[currentStep];
+      const stepNum = currentStep + 1;
+      const percent = stepNum * 25;
+
+      quizStepText.textContent = `進度：第 ${stepNum} / 4 題`;
+      quizPercentText.textContent = `${percent}%`;
+      quizProgressBar.style.width = `${percent}%`;
+
+      quizContainer.innerHTML = `
+        <div class="space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-slate-800 text-accent-cyan text-xs font-bold">
+            ${item.tag}
+          </span>
+          <h3 class="text-xl sm:text-2xl font-black text-white leading-snug">
+            ${stepNum}. ${item.question}
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-400">${item.hint}</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <button type="button" onclick="selectAnswer(true)"
+            class="group p-5 rounded-2xl bg-slate-900/90 hover:bg-neon-green/15 border border-slate-700 hover:border-neon-green text-left transition-all flex items-center justify-between">
+            <div>
+              <div class="text-lg font-black text-white group-hover:text-neon-green">是（Yes）</div>
+              <div class="text-xs text-slate-400 mt-0.5">經常出現或幾明顯有呢個情況</div>
+            </div>
+            <i class="fa-solid fa-check-circle text-xl text-slate-500 group-hover:text-neon-green"></i>
+          </button>
+
+          <button type="button" onclick="selectAnswer(false)"
+            class="group p-5 rounded-2xl bg-slate-900/90 hover:bg-accent-cyan/15 border border-slate-700 hover:border-accent-cyan text-left transition-all flex items-center justify-between">
+            <div>
+              <div class="text-lg font-black text-white group-hover:text-accent-cyan">否（No）</div>
+              <div class="text-xs text-slate-400 mt-0.5">甚少發生或暫時未有呢個問題</div>
+            </div>
+            <i class="fa-solid fa-circle-xmark text-xl text-slate-500 group-hover:text-accent-cyan"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function selectAnswer(isYes) {
+      answers[currentStep] = isYes;
+      if (currentStep < diagnosticQuestions.length - 1) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        showDiagnosticResult();
+      }
+    }
+
+    function showDiagnosticResult() {
+      quizContainer.classList.add("hidden");
+      quizResultBox.classList.remove("hidden");
+
+      quizStepText.textContent = "進度：已完成 4 / 4 題診斷";
+      quizPercentText.textContent = "100%";
+      quizProgressBar.style.width = "100%";
+
+      const yesCount = answers.filter(Boolean).length;
+      const flaggedItems = diagnosticQuestions
+        .map((q, idx) => (answers[idx] ? q.tag : null))
+        .filter(Boolean);
+
+      let recommendedCourse = "技術與體能精準修正班";
+      let levelTitle = "";
+      let diagnosisText = "";
+
+      if (yesCount === 0) {
+        recommendedCourse = "高手班";
+        levelTitle = "4 題皆「否」· 基礎節奏與發力/步法控制較穩健";
+        diagnosisText = "你在快球/網前抗壓、手腕前臂負荷、低球重心及橫移急停上暫時未見明顯痛點。建議報讀「高手班」或「1對1私教」，進一步強化戰術壓迫、球路變化與高強度對抗穩定度。";
+      } else if (yesCount <= 2) {
+        recommendedCourse = "技術與體能精準修正班";
+        levelTitle = `符合 ${yesCount} 項狀況 · 建議針對性修正技術與步法`;
+        diagnosisText = `你已浮現「${flaggedItems.join("、")}」相關訊號。單靠盲目多打未必能解決，建議透過「技術與體能精準修正班」拆解動作細節與身體重心，減少非受迫性失誤並降低關節負擔。`;
+      } else {
+        recommendedCourse = "技術與體能精準修正班";
+        levelTitle = `符合 ${yesCount} 項狀況 · 強烈建議先理順發力、步法與保護機制`;
+        diagnosisText = `你在「${flaggedItems.join("、")}」等多方面出現明顯警號，反映目前擊球發力、低球/橫移步法或抗壓節奏仍有較大改善空間。建議優先安排「技術與體能精準修正班」或「1對1私教」系統修正；若想先快速掌握比賽規則與基本應對，亦可參考「急救速成班」或「新手速成班」。`;
+      }
+
+      document.getElementById("resultDuprScore").textContent = recommendedCourse;
+      document.getElementById("resultLevelTitle").textContent = levelTitle;
+      document.getElementById("resultDiagnosisText").textContent = diagnosisText;
+
+      const tagsContainer = document.getElementById("resultMatchedTags");
+      if (flaggedItems.length > 0) {
+        tagsContainer.innerHTML = flaggedItems
+          .map(tag => `<span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold">關注：${tag}</span>`)
+          .join("");
+      } else {
+        tagsContainer.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-neon-green/15 text-neon-green border border-neon-green/30 text-xs font-bold">4 項皆「否」— 可進階挑戰更高強度</span>`;
+      }
+
+      const summaryText = `4題是非診斷(${yesCount}/4是)：${flaggedItems.length ? flaggedItems.join("、") : "全否"}｜建議課程：${recommendedCourse}`;
+      const tallyUrl = `${TALLY_BASE_URL}?course=${encodeURIComponent(recommendedCourse)}&diagnosis=${encodeURIComponent(summaryText)}`;
+      const waText = `你好 James Sir！我啱啱做完網站嘅 4 題是非診斷（${yesCount}/4 題選「是」），涉及：${flaggedItems.length ? flaggedItems.join("、") : "暫無明顯痛點"}。系統建議我報讀「${recommendedCourse}」，想了解更多詳情！`;
+
+      document.getElementById("quizTallyLink").href = tallyUrl;
+      document.getElementById("quizBookingLink").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+    }
+
+    resetQuizBtn.addEventListener("click", () => {
+      currentStep = 0;
+      answers = [];
+      quizResultBox.classList.add("hidden");
+      quizContainer.classList.remove("hidden");
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
 
   <!-- ========================================== -->
   <!-- 5. COURSE INTRODUCTION SECTION -->

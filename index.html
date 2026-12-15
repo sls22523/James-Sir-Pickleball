@@ -435,7 +435,7 @@
     </div>
   </section>
   
-  <!-- ========================================== -->
+<!-- ========================================== -->
   <!-- 4. INTERACTIVE TRUE/FALSE DIAGNOSTIC TOOL  -->
   <!-- ========================================== -->
   <section id="assessment" class="py-20 bg-court-dark relative">
@@ -443,12 +443,12 @@
       
       <div class="text-center space-y-3 mb-12">
         <span class="px-3 py-1 rounded-full bg-accent-cyan/10 text-accent-cyan border border-accent-cyan/30 text-xs font-extrabold uppercase">
-          Yes / No Diagnostic
+          True / False Diagnostic
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-white">
-          🏓 匹克球實戰與體能 <span class="text-neon-green">4題是非診斷</span>
+          🏓 匹克球實戰與體能 <span class="text-neon-green">4題是非題</span>
         </h2>
-        <p class="text-slate-400 text-sm">每題只需選擇「是」或「否」，完成 4 題後即刻睇到診斷同課程建議。</p>
+        <p class="text-slate-400 text-sm">每題只有「是」同「非」兩個選項，答完 4 條即刻睇到診斷同課程建議。</p>
       </div>
 
       <!-- Assessment Card Box -->
@@ -465,7 +465,7 @@
           </div>
         </div>
 
-        <!-- All 4 Yes/No Questions Container -->
+        <!-- 4 True/False Questions Container -->
         <div id="quizContainer" class="space-y-5">
           <!-- Injected by JS -->
         </div>
@@ -478,7 +478,7 @@
           </button>
         </div>
 
-        <!-- Quiz Dynamic Result Box (Hidden by default) -->
+        <!-- Quiz Dynamic Result Box -->
         <div id="quizResultBox" class="hidden space-y-6 text-center py-4">
           <div class="w-20 h-20 mx-auto rounded-full bg-neon-green/20 border-2 border-neon-green flex items-center justify-center text-neon-green text-3xl shadow-neon">
             <i class="fa-solid fa-stethoscope"></i>
@@ -549,7 +549,7 @@
       }
     ];
 
-    // null = 未作答, true = 是, false = 否
+    // null = 未作答, true = 是, false = 非
     let answers = Array(diagnosticQuestions.length).fill(null);
 
     const quizContainer = document.getElementById("quizContainer");
@@ -564,38 +564,34 @@
     function renderAllQuestions() {
       quizContainer.innerHTML = diagnosticQuestions.map((item, idx) => {
         const selected = answers[idx];
-        const yesActive = selected === true;
-        const noActive = selected === false;
+        const isTrue = selected === true;
+        const isFalse = selected === false;
 
         return `
           <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-slate-800 text-accent-cyan text-[11px] font-bold">
-                ${item.tag}
-              </span>
-            </div>
+            <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-slate-800 text-accent-cyan text-[11px] font-bold">
+              ${item.tag}
+            </span>
             <p class="text-sm sm:text-base font-bold text-white leading-relaxed">
               ${idx + 1}. ${item.question}
             </p>
             <div class="grid grid-cols-2 gap-3 pt-1">
               <button type="button" onclick="setQuestionAnswer(${idx}, true)"
                 class="py-2.5 px-4 rounded-xl font-black text-sm border transition-all flex items-center justify-center gap-2 ${
-                  yesActive
+                  isTrue
                     ? "bg-neon-green text-slate-950 border-neon-green shadow-neon"
                     : "bg-slate-950/70 text-slate-300 border-slate-700 hover:border-neon-green hover:text-neon-green"
                 }">
-                <i class="fa-solid fa-check"></i>
                 <span>是</span>
               </button>
 
               <button type="button" onclick="setQuestionAnswer(${idx}, false)"
                 class="py-2.5 px-4 rounded-xl font-black text-sm border transition-all flex items-center justify-center gap-2 ${
-                  noActive
+                  isFalse
                     ? "bg-accent-cyan text-slate-950 border-accent-cyan"
                     : "bg-slate-950/70 text-slate-300 border-slate-700 hover:border-accent-cyan hover:text-accent-cyan"
                 }">
-                <i class="fa-solid fa-xmark"></i>
-                <span>否</span>
+                <span>非</span>
               </button>
             </div>
           </div>
@@ -637,7 +633,7 @@
 
       if (yesCount === 0) {
         recommendedCourse = "高手班";
-        levelTitle = "4 題皆「否」· 基礎節奏與發力/步法控制較穩健";
+        levelTitle = "4 題皆「非」· 基礎節奏與發力/步法控制較穩健";
         diagnosisText = "你在快球/網前抗壓、手腕前臂負荷、低球重心及橫移急停上暫時未見明顯痛點。建議報讀「高手班」或「1對1私教」，進一步強化戰術壓迫、球路變化與高強度對抗穩定度。";
       } else if (yesCount <= 2) {
         recommendedCourse = "技術與體能精準修正班";
@@ -659,12 +655,12 @@
           .map(tag => `<span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold">符合：${tag}</span>`)
           .join("");
       } else {
-        tagsContainer.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-neon-green/15 text-neon-green border border-neon-green/30 text-xs font-bold">4 題皆「否」— 可進階挑戰更高強度</span>`;
+        tagsContainer.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-neon-green/15 text-neon-green border border-neon-green/30 text-xs font-bold">4 題皆「非」— 可進階挑戰更高強度</span>`;
       }
 
-      const summaryText = `4題是非診斷(${yesCount}/4是)：${flaggedItems.length ? flaggedItems.join("、") : "全否"}｜建議課程：${recommendedCourse}`;
+      const summaryText = `4題是非題(${yesCount}/4是)：${flaggedItems.length ? flaggedItems.join("、") : "全非"}｜建議課程：${recommendedCourse}`;
       const tallyUrl = `${TALLY_BASE_URL}?course=${encodeURIComponent(recommendedCourse)}&diagnosis=${encodeURIComponent(summaryText)}`;
-      const waText = `你好 James Sir！我啱啱做完網站嘅 4 題是非診斷（${yesCount}/4 題選「是」），涉及：${flaggedItems.length ? flaggedItems.join("、") : "暫無明顯痛點"}。系統建議我報讀「${recommendedCourse}」，想了解更多詳情！`;
+      const waText = `你好 James Sir！我啱啱做完網站嘅 4 題是非題（${yesCount}/4 題選「是」），涉及：${flaggedItems.length ? flaggedItems.join("、") : "暫無明顯痛點"}。系統建議我報讀「${recommendedCourse}」，想了解更多詳情！`;
 
       document.getElementById("quizTallyLink").href = tallyUrl;
       document.getElementById("quizBookingLink").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;

@@ -512,48 +512,98 @@
       }
     }
 
-    // 🤖 AI 8 週自動排班精靈
-    function triggerAI8WeekScheduler(studentName, courseName, defaultVenue, language) {
-      const startDateInput = prompt(`🤖 【AI 8 週排班精靈】\n學員：${studentName}\n對應課程：${courseName}\n自動分派球場：${defaultVenue}\n\n請問這 8 週課程要從哪一天開始？\n(請輸入日期，例如: 2026-11-15 或 2026.11.15)`, "2026-11-15");
-      if (!startDateInput) return;
+    // 根據偏好時段推算由今日起最近嘅起始日期（避免硬編碼 2026-11-15）
+function getSuggestedStartDate(timeslotText = "") {
+  const now = new Date();
+  const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let targetDay = null;
 
-      const normalizedDateStr = startDateInput.trim().replace(/\./g, '-');
-      let startDate = new Date(normalizedDateStr + "T15:00:00");
+  if (timeslotText.includes("星期日") || /sunday/i.test(timeslotText)) targetDay = 0;
+  else if (timeslotText.includes("星期六") || /saturday/i.test(timeslotText)) targetDay = 6;
 
-      if (isNaN(startDate.getTime())) {
-        alert("❌ 日期格式錯誤！請使用 YYYY-MM-DD 或 YYYY.MM.DD 格式。");
-        return;
-      }
+  if (targetDay !== null) {
+    const diff = (targetDay - base.getDay() + 7) % 7;
+    base.setDate(base.getDate() + (diff === 0 ? 7 : diff));
+  } else {
+    base.setDate(base.getDate() + 1);
+  }
 
-      let addedCount = 0;
-      for (let week = 1; week <= 8; week++) {
-        let lessonDate = new Date(startDate);
-        lessonDate.setDate(startDate.getDate() + (week - 1) * 7);
+  const y = base.getFullYear();
+  const m = String(base.getMonth() + 1).padStart(2, "0");
+  const d = String(base.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
-        let dateStr = lessonDate.toISOString().split('T')[0];
-        let startTime = `${dateStr}T15:00:00`;
-        let endTime = `${dateStr}T17:00:00`;
+// 簡單香港公眾假期清單（可按每年日曆補齊）
+const HK_HOLIDAYS_2026_2027 = new Set([
+  "2026-12-25", "2026-12-26",
+  "2027-01-01", "2027-02-06", "2027-02-08", "2027-02-09",
+  "2027-03-26", "2027-03-27", "2027-03-29", "2027-04-05", "2027-05-01"
+]);
 
-        let eventTitle = `${courseName} (${studentName}) @ ${defaultVenue}`;
+function formatLocalYMD(dateObj) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+  const d = String(dateObj.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
-        calendar.addEvent({
-          id: 'ev_' + Math.random().toString(36).substr(2, 9),
-          title: eventTitle,
-          start: startTime,
-          end: endTime,
-          backgroundColor: '#CCFF00',
-          borderColor: '#CCFF00',
-          textColor: '#060B19',
-          extendedProps: {
-            studentName: studentName,
-            language: language
-          }
-        });
-        addedCount++;
-      }
+function triggerAI8WeekScheduler(studentName, courseName, defaultVenue, language, timeslot = "") {
+  const suggestedDate = getSuggestedStartDate(timeslot);
+  const startDateInput = prompt(
+    `【AI 8 週排班精靈】\n學員：${studentName}\n課程：${courseName}\n球場：${defaultVenue}\n偏好時段：${timeslot || "未註明"}\n\n請輸入開始日期（YYYY-MM-DD，已按偏好時段推算最近日子）：`,
+    suggestedDate
+  );
+  if (!startDateInput) return;
 
-      alert(`✅ 成功為 ${studentName} 自動生成連續 8 週（每堂 2 小時）課表！`);
+  const normalized = startDateInput.trim().replace(/\./g, "-");
+  const match = normalized.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (!match) {
+    alert("❌ 日期格式錯誤，請用 YYYY-MM-DD。");
+    return;
+  }
+
+  const startDate = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  if (Number.isNaN(startDate.getTime())) {
+    alert("❌ 無效日期。");
+    return;
+  }
+
+  const avoidHolidays = confirm(
+    "遇上香港紅日（公眾假期）時，是否自動順延一週？\n[確定] = 順延\n[取消] = 照常"
+  );
+
+  let cursor = new Date(startDate);
+  const usedDates = new Set();
+
+  for (let week = 1; week <= 8; week++) {
+    if (week > 1) {
+      cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 7);
     }
+
+    if (avoidHolidays) {
+      while (HK_HOLIDAYS_2026_2027.has(formatLocalYMD(cursor)) || usedDates.has(formatLocalYMD(cursor))) {
+        cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 7);
+      }
+    }
+
+    const ymd = formatLocalYMD(cursor);
+    usedDates.add(ymd);
+
+    calendar.addEvent({
+      id: "ev_" + Date.now() + "_" + week + "_" + Math.random().toString(36).slice(2, 6),
+      title: `${courseName} (${studentName}) @ ${defaultVenue}`,
+      start: `${ymd}T15:00:00`,
+      end: `${ymd}T17:00:00`,
+      backgroundColor: "#CCFF00",
+      borderColor: "#CCFF00",
+      textColor: "#060B19",
+      extendedProps: { studentName, language }
+    });
+  }
+
+  alert(`✅ 已為 ${studentName} 生成 8 堂課（由 ${formatLocalYMD(startDate)} 起計）。`);
+}
 
     // 安全登出
     function logoutAdmin() {

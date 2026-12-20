@@ -436,88 +436,79 @@
   </section>
   
 <!-- ========================================== -->
-  <!-- 4. INTERACTIVE TRUE/FALSE DIAGNOSTIC TOOL  -->
+  <!-- 4. TRUE / FALSE DIAGNOSTIC (COACH-FACING)  -->
   <!-- ========================================== -->
   <section id="assessment" class="py-20 bg-court-dark relative">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center space-y-3 mb-12">
         <span class="px-3 py-1 rounded-full bg-accent-cyan/10 text-accent-cyan border border-accent-cyan/30 text-xs font-extrabold uppercase">
-          True / False Diagnostic
+          True / False Check
         </span>
         <h2 class="text-3xl sm:text-4xl font-black text-white">
-          🏓 匹克球實戰與體能 <span class="text-neon-green">4題是非題</span>
+          🏓 匹克球實戰 <span class="text-neon-green">4題是非診斷</span>
         </h2>
-        <p class="text-slate-400 text-sm">每題只有「是」同「非」兩個選項，答完 4 條即刻睇到診斷同課程建議。</p>
+        <p class="text-slate-400 text-sm">每題只需答「是」或「非」，完成後會為你配對合適課程同方便教練備課。</p>
       </div>
 
-      <!-- Assessment Card Box -->
       <div class="glass-card rounded-3xl p-6 sm:p-10 border border-slate-700 shadow-2xl relative overflow-hidden">
         
         <!-- Progress Bar -->
         <div class="mb-8">
           <div class="flex justify-between text-xs font-bold text-slate-400 mb-2">
-            <span id="quizStepText">已作答：0 / 4 題</span>
-            <span id="quizPercentText" class="text-neon-green">0%</span>
+            <span id="tfAnsweredText">已作答：0 / 4 題</span>
+            <span id="tfPercentText" class="text-neon-green">0%</span>
           </div>
           <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-            <div id="quizProgressBar" class="h-full bg-gradient-to-r from-neon-green to-accent-cyan transition-all duration-300 w-0"></div>
+            <div id="tfProgressBar" class="h-full bg-gradient-to-r from-neon-green to-accent-cyan transition-all duration-300 w-0"></div>
           </div>
         </div>
 
-        <!-- 4 True/False Questions Container -->
-        <div id="quizContainer" class="space-y-5">
-          <!-- Injected by JS -->
-        </div>
+        <!-- 4 True/False Questions Only -->
+        <div id="tfQuestionsList" class="space-y-4"></div>
 
-        <!-- Submit Button Row -->
-        <div id="submitQuizRow" class="mt-8 flex justify-center">
-          <button id="submitQuizBtn" type="button" disabled
+        <div id="tfSubmitWrap" class="mt-8 flex justify-center">
+          <button id="tfSubmitBtn" type="button" disabled
             class="px-8 py-3.5 rounded-full bg-neon-green text-slate-950 font-black text-sm shadow-neon transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:bg-neon-hover">
-            查看診斷結果
+            完成診斷並生成建議
           </button>
         </div>
 
-        <!-- Quiz Dynamic Result Box -->
-        <div id="quizResultBox" class="hidden space-y-6 text-center py-4">
+        <!-- Result Box (No DUPR shown to student) -->
+        <div id="tfResultBox" class="hidden space-y-6 text-center py-4">
           <div class="w-20 h-20 mx-auto rounded-full bg-neon-green/20 border-2 border-neon-green flex items-center justify-center text-neon-green text-3xl shadow-neon">
-            <i class="fa-solid fa-stethoscope"></i>
+            <i class="fa-solid fa-clipboard-check"></i>
           </div>
 
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-slate-400">診斷焦點與建議課程</span>
-            <h3 id="resultDuprScore" class="text-2xl sm:text-4xl font-black text-neon-green mt-2">技術與體能精準修正班</h3>
-            <p id="resultLevelTitle" class="text-base sm:text-lg font-bold text-white mt-2"></p>
+            <span class="text-xs font-bold uppercase tracking-widest text-slate-400">建議配對課程</span>
+            <h3 id="tfRecommendedCourse" class="text-3xl sm:text-4xl font-black text-neon-green mt-2">技術與體能精準修正班</h3>
+            <p id="tfSummaryLine" class="text-sm sm:text-base font-bold text-white mt-2"></p>
           </div>
 
           <div class="bg-slate-900/90 rounded-2xl p-5 border border-slate-800 text-left space-y-3">
             <h4 class="text-sm font-bold text-neon-green flex items-center gap-2">
-              <i class="fa-solid fa-lightbulb"></i> James Sir 診斷與訓練建議：
+              <i class="fa-solid fa-lightbulb"></i> James Sir 備課與訓練重點：
             </h4>
-            <p id="resultDiagnosisText" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
-            <div id="resultMatchedTags" class="flex flex-wrap gap-2 pt-1"></div>
+            <p id="tfAdviceText" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            <div id="tfFlagChips" class="flex flex-wrap gap-2 pt-1"></div>
           </div>
 
-          <!-- Quiz Dynamic Result Buttons -->
           <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-            <button id="resetQuizBtn" type="button" class="px-5 py-3 rounded-full border border-slate-700 text-slate-300 font-bold text-sm hover:bg-slate-800 transition-all">
+            <button id="tfResetBtn" type="button" class="px-5 py-3 rounded-full border border-slate-700 text-slate-300 font-bold text-sm hover:bg-slate-800 transition-all">
               <i class="fa-solid fa-rotate-left mr-1.5"></i>重新作答
             </button>
-  
-            <a id="quizTallyLink" 
-               href="#" 
-               target="_blank"
-               class="px-6 py-3 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-black text-sm shadow-md flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5">
+
+            <a id="tfTallyLink" href="#" target="_blank"
+               class="px-6 py-3 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-black text-sm shadow-md flex items-center justify-center gap-2 transition-all">
               <i class="fa-solid fa-file-pen text-slate-700"></i>
-              <span>帶此診斷結果填表報名 (Tally)</span>
+              <span>帶此診斷填表報名 (Tally)</span>
             </a>
 
-            <a id="quizBookingLink" 
-               href="#" 
-               target="_blank"
-               class="px-6 py-3 rounded-full bg-neon-green text-slate-950 font-black text-sm shadow-neon hover:bg-neon-hover flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5">
+            <a id="tfWaLink" href="#" target="_blank"
+               class="px-6 py-3 rounded-full bg-neon-green text-slate-950 font-black text-sm shadow-neon hover:bg-neon-hover flex items-center justify-center gap-2 transition-all">
               <i class="fa-brands fa-whatsapp text-lg"></i>
-              <span>WhatsApp 諮詢教練</span>
+              <span>WhatsApp 傳送俾教練</span>
             </a>
           </div>
         </div>
@@ -527,156 +518,154 @@
   </section>
 
   <script>
-    const TALLY_BASE_URL = "https://tally.so/r/YOUR_TALLY_FORM_ID";
-    const WHATSAPP_NUMBER = "852XXXXXXXX";
+    (function () {
+      const TALLY_BASE_URL = "https://tally.so/r/YOUR_TALLY_FORM_ID";
+      const WHATSAPP_NUMBER = "852XXXXXXXX";
 
-    const diagnosticQuestions = [
-      {
-        tag: "網前節奏與抗壓",
-        question: "跟熟人猜波打到很多板，但一遇上球速快或網前軟球（Dink）對手，是否經常 3 拍內失分？"
-      },
-      {
-        tag: "前臂與手腕負荷",
-        question: "打完 2 小時後，前臂外側（網球肘位置）或手腕關節是否經常緊繃或隱隱作痛？"
-      },
-      {
-        tag: "低空球姿勢與下背",
-        question: "面對貼網低空球時，是否習慣「雙腿伸直、直接彎腰」撈球，導致打完波下背僵硬？"
-      },
-      {
-        tag: "橫移急停與下肢穩定",
-        question: "左右橫移急停時，是否覺得重心不穩、腳步容易交叉或膝蓋受壓？"
-      }
-    ];
+      const TF_ITEMS = [
+        {
+          key: "pace_dink",
+          label: "快球／網前抗壓",
+          text: "跟熟人猜波打到很多板，但一遇上球速快或網前軟球（Dink）對手，是否經常 3 拍內失分？"
+        },
+        {
+          key: "forearm_wrist",
+          label: "前臂／手腕負荷",
+          text: "打完 2 小時後，前臂外側（網球肘位置）或手腕關節是否經常緊繃或隱隱作痛？"
+        },
+        {
+          key: "low_ball_back",
+          label: "低空球／下背姿勢",
+          text: "面對貼網低空球時，是否習慣「雙腿伸直、直接彎腰」撈球，導致打完波下背僵硬？"
+        },
+        {
+          key: "lateral_knee",
+          label: "橫移急停／膝蓋穩定",
+          text: "左右橫移急停時，是否覺得重心不穩、腳步容易交叉或膝蓋受壓？"
+        }
+      ];
 
-    // null = 未作答, true = 是, false = 非
-    let answers = Array(diagnosticQuestions.length).fill(null);
+      // null = 未答, true = 是, false = 非
+      let tfAnswers = [null, null, null, null];
 
-    const quizContainer = document.getElementById("quizContainer");
-    const submitQuizRow = document.getElementById("submitQuizRow");
-    const submitQuizBtn = document.getElementById("submitQuizBtn");
-    const quizResultBox = document.getElementById("quizResultBox");
-    const quizStepText = document.getElementById("quizStepText");
-    const quizPercentText = document.getElementById("quizPercentText");
-    const quizProgressBar = document.getElementById("quizProgressBar");
-    const resetQuizBtn = document.getElementById("resetQuizBtn");
+      const listEl = document.getElementById("tfQuestionsList");
+      const submitWrapEl = document.getElementById("tfSubmitWrap");
+      const submitBtnEl = document.getElementById("tfSubmitBtn");
+      const resultBoxEl = document.getElementById("tfResultBox");
+      const answeredTextEl = document.getElementById("tfAnsweredText");
+      const percentTextEl = document.getElementById("tfPercentText");
+      const progressBarEl = document.getElementById("tfProgressBar");
+      const resetBtnEl = document.getElementById("tfResetBtn");
 
-    function renderAllQuestions() {
-      quizContainer.innerHTML = diagnosticQuestions.map((item, idx) => {
-        const selected = answers[idx];
-        const isTrue = selected === true;
-        const isFalse = selected === false;
-
-        return `
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
-            <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-slate-800 text-accent-cyan text-[11px] font-bold">
-              ${item.tag}
-            </span>
-            <p class="text-sm sm:text-base font-bold text-white leading-relaxed">
-              ${idx + 1}. ${item.question}
-            </p>
-            <div class="grid grid-cols-2 gap-3 pt-1">
-              <button type="button" onclick="setQuestionAnswer(${idx}, true)"
-                class="py-2.5 px-4 rounded-xl font-black text-sm border transition-all flex items-center justify-center gap-2 ${
-                  isTrue
-                    ? "bg-neon-green text-slate-950 border-neon-green shadow-neon"
-                    : "bg-slate-950/70 text-slate-300 border-slate-700 hover:border-neon-green hover:text-neon-green"
-                }">
-                <span>是</span>
-              </button>
-
-              <button type="button" onclick="setQuestionAnswer(${idx}, false)"
-                class="py-2.5 px-4 rounded-xl font-black text-sm border transition-all flex items-center justify-center gap-2 ${
-                  isFalse
-                    ? "bg-accent-cyan text-slate-950 border-accent-cyan"
-                    : "bg-slate-950/70 text-slate-300 border-slate-700 hover:border-accent-cyan hover:text-accent-cyan"
-                }">
-                <span>非</span>
-              </button>
+      function renderTF() {
+        listEl.innerHTML = TF_ITEMS.map((q, i) => {
+          const val = tfAnswers[i];
+          return `
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/85 border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-accent-cyan text-[11px] font-bold">${q.label}</span>
+                <span class="text-[11px] text-slate-500 font-bold">Q${i + 1}</span>
+              </div>
+              <p class="text-sm sm:text-base font-bold text-white leading-relaxed">${q.text}</p>
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <button type="button" data-tf-idx="${i}" data-tf-val="true"
+                  class="tf-opt py-2.5 rounded-xl font-black text-sm border transition-all ${
+                    val === true
+                      ? "bg-neon-green text-slate-950 border-neon-green shadow-neon"
+                      : "bg-slate-950/70 text-slate-300 border-slate-700 hover:border-neon-green hover:text-neon-green"
+                  }">是</button>
+                <button type="button" data-tf-idx="${i}" data-tf-val="false"
+                  class="tf-opt py-2.5 rounded-xl font-black text-sm border transition-all ${
+                    val === false
+                      ? "bg-accent-cyan text-slate-950 border-accent-cyan"
+                      : "bg-slate-950/70 text-slate-300 border-slate-700 hover:border-accent-cyan hover:text-accent-cyan"
+                  }">非</button>
+              </div>
             </div>
-          </div>
-        `;
-      }).join("");
+          `;
+        }).join("");
 
-      updateProgressUI();
-    }
-
-    function setQuestionAnswer(index, value) {
-      answers[index] = value;
-      renderAllQuestions();
-    }
-
-    function updateProgressUI() {
-      const answeredCount = answers.filter(v => v !== null).length;
-      const total = diagnosticQuestions.length;
-      const percent = Math.round((answeredCount / total) * 100);
-
-      quizStepText.textContent = `已作答：${answeredCount} / ${total} 題`;
-      quizPercentText.textContent = `${percent}%`;
-      quizProgressBar.style.width = `${percent}%`;
-      submitQuizBtn.disabled = answeredCount < total;
-    }
-
-    function showDiagnosticResult() {
-      quizContainer.classList.add("hidden");
-      submitQuizRow.classList.add("hidden");
-      quizResultBox.classList.remove("hidden");
-
-      const yesCount = answers.filter(v => v === true).length;
-      const flaggedItems = diagnosticQuestions
-        .map((q, idx) => (answers[idx] === true ? q.tag : null))
-        .filter(Boolean);
-
-      let recommendedCourse = "技術與體能精準修正班";
-      let levelTitle = "";
-      let diagnosisText = "";
-
-      if (yesCount === 0) {
-        recommendedCourse = "高手班";
-        levelTitle = "4 題皆「非」· 基礎節奏與發力/步法控制較穩健";
-        diagnosisText = "你在快球/網前抗壓、手腕前臂負荷、低球重心及橫移急停上暫時未見明顯痛點。建議報讀「高手班」或「1對1私教」，進一步強化戰術壓迫、球路變化與高強度對抗穩定度。";
-      } else if (yesCount <= 2) {
-        recommendedCourse = "技術與體能精準修正班";
-        levelTitle = `符合 ${yesCount} 項狀況 · 建議針對性修正技術與步法`;
-        diagnosisText = `你已浮現「${flaggedItems.join("、")}」相關訊號。單靠盲目多打未必能解決，建議透過「技術與體能精準修正班」拆解動作細節與身體重心，減少非受迫性失誤並降低關節負擔。`;
-      } else {
-        recommendedCourse = "技術與體能精準修正班";
-        levelTitle = `符合 ${yesCount} 項狀況 · 強烈建議先理順發力、步法與保護機制`;
-        diagnosisText = `你在「${flaggedItems.join("、")}」等多方面出現明顯警號，反映目前擊球發力、低球/橫移步法或抗壓節奏仍有較大改善空間。建議優先安排「技術與體能精準修正班」或「1對1私教」系統修正；若想先快速掌握比賽規則與基本應對，亦可參考「急救速成班」或「新手速成班」。`;
+        const done = tfAnswers.filter(v => v !== null).length;
+        const pct = done * 25;
+        answeredTextEl.textContent = `已作答：${done} / 4 題`;
+        percentTextEl.textContent = `${pct}%`;
+        progressBarEl.style.width = `${pct}%`;
+        submitBtnEl.disabled = done < 4;
       }
 
-      document.getElementById("resultDuprScore").textContent = recommendedCourse;
-      document.getElementById("resultLevelTitle").textContent = levelTitle;
-      document.getElementById("resultDiagnosisText").textContent = diagnosisText;
+      listEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".tf-opt");
+        if (!btn) return;
+        const idx = Number(btn.dataset.tfIdx);
+        const val = btn.dataset.tfVal === "true";
+        tfAnswers[idx] = val;
+        renderTF();
+      });
 
-      const tagsContainer = document.getElementById("resultMatchedTags");
-      if (flaggedItems.length > 0) {
-        tagsContainer.innerHTML = flaggedItems
-          .map(tag => `<span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold">符合：${tag}</span>`)
-          .join("");
-      } else {
-        tagsContainer.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-neon-green/15 text-neon-green border border-neon-green/30 text-xs font-bold">4 題皆「非」— 可進階挑戰更高強度</span>`;
+      // 內部教練用推斷（只放進 Tally/WhatsApp 備註，不在畫面顯示 DUPR）
+      function inferCoachInternalNote(answers) {
+        const yesCount = answers.filter(Boolean).length;
+        const flags = TF_ITEMS.filter((_, i) => answers[i] === true).map(q => q.label);
+
+        let coachBand = "Foundation-Check";
+        let course = "技術與體能精準修正班";
+        let advice = "";
+
+        if (yesCount === 0) {
+          coachBand = "Est-DUPR-3.0+";
+          course = "高手班";
+          advice = "4 題皆為「非」，實戰抗壓與關節負荷暫未見明顯痛點。可安排入「高手班」或「1對1私教」作戰術與細節打磨。";
+        } else if (answers[1] || answers[2] || answers[3]) {
+          coachBand = yesCount >= 3 ? "Est-DUPR-2.0-2.5-Risk" : "Est-DUPR-2.5-3.0-Fix";
+          course = "技術與體能精準修正班";
+          advice = `偵測到「${flags.join("、")}」需要修正，建議優先用「技術與體能精準修正班」拆解發力鏈、低球重心與步法，減低非受迫失誤及傷患風險。`;
+        } else {
+          coachBand = "Est-DUPR-2.0-2.5";
+          course = "急救速成班";
+          advice = "主要卡在快球／網前節奏轉換，建議先透過「急救速成班」或「技術與體能精準修正班」建立穩定應對。";
+        }
+
+        return { yesCount, flags, coachBand, course, advice };
       }
 
-      const summaryText = `4題是非題(${yesCount}/4是)：${flaggedItems.length ? flaggedItems.join("、") : "全非"}｜建議課程：${recommendedCourse}`;
-      const tallyUrl = `${TALLY_BASE_URL}?course=${encodeURIComponent(recommendedCourse)}&diagnosis=${encodeURIComponent(summaryText)}`;
-      const waText = `你好 James Sir！我啱啱做完網站嘅 4 題是非題（${yesCount}/4 題選「是」），涉及：${flaggedItems.length ? flaggedItems.join("、") : "暫無明顯痛點"}。系統建議我報讀「${recommendedCourse}」，想了解更多詳情！`;
+      submitBtnEl.addEventListener("click", () => {
+        if (tfAnswers.some(v => v === null)) return;
+        const info = inferCoachInternalNote(tfAnswers);
 
-      document.getElementById("quizTallyLink").href = tallyUrl;
-      document.getElementById("quizBookingLink").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-    }
+        listEl.classList.add("hidden");
+        submitWrapEl.classList.add("hidden");
+        resultBoxEl.classList.remove("hidden");
 
-    submitQuizBtn.addEventListener("click", showDiagnosticResult);
+        document.getElementById("tfRecommendedCourse").textContent = info.course;
+        document.getElementById("tfSummaryLine").textContent = `4 題中選了 ${info.yesCount} 題「是」`;
+        document.getElementById("tfAdviceText").textContent = info.advice;
 
-    resetQuizBtn.addEventListener("click", () => {
-      answers = Array(diagnosticQuestions.length).fill(null);
-      quizResultBox.classList.add("hidden");
-      quizContainer.classList.remove("hidden");
-      submitQuizRow.classList.remove("hidden");
-      renderAllQuestions();
-    });
+        const chipsEl = document.getElementById("tfFlagChips");
+        chipsEl.innerHTML = info.flags.length
+          ? info.flags.map(f => `<span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold">需留意：${f}</span>`).join("")
+          : `<span class="px-2.5 py-1 rounded-full bg-neon-green/15 text-neon-green border border-neon-green/30 text-xs font-bold">4 題皆「非」</span>`;
 
-    renderAllQuestions();
+        const tfCode = tfAnswers.map((v, i) => `Q${i + 1}:${v ? "是" : "非"}`).join(",");
+        const coachNote = `${tfCode} | ${info.coachBand} | 建議:${info.course}`;
+
+        document.getElementById("tfTallyLink").href =
+          `${TALLY_BASE_URL}?course=${encodeURIComponent(info.course)}&coach_note=${encodeURIComponent(coachNote)}`;
+
+        const waMsg = `你好 James Sir！我填完 4 題是非診斷（${tfCode}），系統建議「${info.course}」，想查詢報名詳情。（教練備註：${info.coachBand}）`;
+        document.getElementById("tfWaLink").href =
+          `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+      });
+
+      resetBtnEl.addEventListener("click", () => {
+        tfAnswers = [null, null, null, null];
+        resultBoxEl.classList.add("hidden");
+        listEl.classList.remove("hidden");
+        submitWrapEl.classList.remove("hidden");
+        renderTF();
+      });
+
+      renderTF();
+    })();
   </script>
 
   <!-- ========================================== -->

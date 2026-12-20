@@ -649,7 +649,7 @@
         const coachNote = `${tfCode} | ${info.coachBand} | 建議:${info.course}`;
 
         document.getElementById("tfTallyLink").href =
-          `${TALLY_BASE_URL}?course=${encodeURIComponent(info.course)}&coach_note=${encodeURIComponent(coachNote)}`;
+          `${TALLY_BASE_URL}?course_type=${encodeURIComponent(info.course)}&rating=${encodeURIComponent(coachNote)}`;
 
         const waMsg = `你好 James Sir！我填完 4 題是非診斷（${tfCode}），系統建議「${info.course}」，想查詢報名詳情。（教練備註：${info.coachBand}）`;
         document.getElementById("tfWaLink").href =
